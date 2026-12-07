@@ -9,17 +9,110 @@
 
 # TODO 1: Identify the information the movement process needs.
 # Consider the player's current room and movement command.
+SET currentRoom = "security Control Room"
+SET direction = ""
+SET GameOver = FALSE
+SET inventory = empty list
 
 # TODO 2: Prompt for and receive the player's movement command.
+WHILE GameOver = False
+    OUTPUT "Current Room:" + cuurentRoom
+    Output "Enter a direction: north, south east, or west"
+    INPUT direction
 
+    SET direction = lowercase(direction)
 # TODO 3: Validate whether the requested movement is possible from the
 # current room. Show the decision clearly.
+IF direction = "north" OR direction = "south" OR direction = "east" OR direction = "west" 
+THEN
+    IF currentRoom = "security Control Room" AND direction = "north" THEN
+        SET currentRoom = "Pharaoh's Chamber"
+    
+    ELSE IF currentRoom = "Security Control Room" AND direction = "west" THEN
+        SET currentRoom = "Egyptian Exhibition Hall"
+
+    ELSE IF currentRoom = "Egyptian Exhibition Hall" AND direction = "east" THEN
+        SET currentRoom = "Security Control Room"
+
+    ELSE IF currentRoom = "Egyptian Exhibition Hall" AND direction = "north" THEN
+        SET currentRoom = "Mummy Preservation Room"
+    
+    ELSE IF currentRoom = "Mummy Preservation Room" AND direction = "south" THEN
+        SET currentRoom = "Egyptian Exhibition Hall"
+
+    ELSE IF currentRoom = "Mummy Preservation Room" AND direction = "north" THEN    
+        SET currentRoom = "Holographic Pharaoh Gallery"
+
+    ELSE IF currentRoom = "Holographic Pharaoh Gallery" AND direction = "south" THEN
+        SET currentRoom = "Mummy Preservation Room"
+
+    ELSE IF currentRoom = "Holographic Pharaoh Gallery" AND direction = "east" THEN
+        SET currentRoom = "Archaeology Laboratory"
+        
+    ELSE IF cuurentRoom = "Archaeology Laboratory" AND direction = "west" THEN
+        SET currentRoom = "Holographic Pharaoh Gallery"
+
+    ELSE IF currentRoom = "Archaeology Laboratory" AND direction = "east" THEN
+        SET currentRoom = "Underground Artifact Vault"
+
+    ELSE IF currentRoom = "Underground Artifact Vault" AND direction = "west" THEN
+        SET currentRoom = "Archaeology Laboratory"
+
+    ELSE IF currentRoom = "Underground Artifact Vault" AND direction = "south" THEN
+        SET currentRoom = "Digital Hieroglyphic Chamber"
+
+    ELSE IF currentRoom = "Digital Hieroglyphic Chamber" AND direction = "north" THEN
+        SET currentRoom = "Underground Artifact Vault"
+
+    ELSE IF currentRoom = "Digital Hieroglyphic Chamber" AND direction = "west" THEN
+        SET currentRoom = "Pharaoh's Chamber"
+
+    ELSE IF currentRoom = "Pharaoh's Chamber" AND direction = "east" THEN
+        SET currentRoom = "Digital Hieroglyphic Chamber"
+
+    ELSE IF currentRoom = "Pharaoh's Chamber" AND direction = "south" THEN
+        SET currentRoom = "Security Control Room"
+
+    ELSE
+
 
 # TODO 4: Describe what happens when the movement command is valid.
 # Include the room update and player output.
+    
+    OUTPUT "You moved" + direction
+    OUTPUT "Your are in" + currentRoom
 
 # TODO 5: Describe what happens when the movement command is invalid.
 # Include the output the player should receive.
 
+    OUTPUT "Invalid direction"
+    OUTPUT "Please choose another direction."
+
 # TODO 6: Show how movement fits into repeated gameplay.
 # The final game continues accepting commands until a required ending occurs.
+
+    WHILE GameOver = FALSE
+
+        IF currentRoom = "Pharaoh's Chamber" THEN
+
+            IF LENGTH(inventory) = 6 THEN
+                OUTPUT "You collected all the artifacts!"
+                OUTPUT "You defeated the Pharaoh's Guardian!"
+                OUTPUT "You Win!"
+            ELSE
+                OUTPUT "You have been captured by the Pharaoh's Guardian!"
+                OUTPUT "You did not collect all the artifacts!"
+                OUTPUT "Game Over!"
+            END IF
+
+            SET GameOver = TRUE
+
+        ELSE 
+
+            OUTPUT "Enter a direction to move: north, south, east, or west."
+            INPUT direction
+
+    
+        END IF
+
+    END WHILE
