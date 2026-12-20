@@ -1,0 +1,19 @@
+# IT 140 Module Three Assignment
+# Paycheck Calculator Pseudocode Template
+
+START paycheck_calculator
+
+    GET hours_worked
+
+    IF hours_worked > 40 THEN
+        LET regular_pay = 40 * 20
+        LET overtime_hours = hours_worked - 40
+        LET overtime_pay = overtime_hours * 30
+        LET total_pay = regular_pay + overtime_pay
+    ELSE
+        LET total_pay = hours_worked * 20
+    ENDIF
+
+    PUT total_pay
+
+END paycheck_calculator
